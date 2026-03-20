@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: amazing-mendel-c4dccda8f4-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /eu-west-2-backstractelb-8e802c-coll-63da62ec6be4400389445bef155d55ef/ # e.g. /infallible-naveen-... amazing-mendel-c4dccda8f4/
+  scaleTargetRef:
+    name: amazing-mendel-c4dccda8f4-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: amazing-mendel-c4dccda8f4-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 120 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
